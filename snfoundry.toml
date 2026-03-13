@@ -1,0 +1,5 @@
+[snforge]
+exit_first = true
+
+[tool.snforge]
+test_path = "contracts/tests"
