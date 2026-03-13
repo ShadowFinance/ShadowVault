@@ -1,0 +1,18 @@
+[package]
+name = "shadowvault"
+version = "0.1.0"
+edition = "2023_11"
+
+[dependencies]
+starknet = ">=2.6.0"
+openzeppelin = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v0.10.0" }
+
+[lib]
+path = "contracts/src/lib.cairo"
+
+[[target.starknet-contract]]
+sierra = true
+casm = true
+
+[dev-dependencies]
+snforge_std = { git = "https://github.com/foundry-rs/starknet-foundry", tag = "v0.27.0" }
