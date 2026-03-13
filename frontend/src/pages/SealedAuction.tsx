@@ -81,6 +81,35 @@ export default function SealedAuction() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
+      {/* Nonce Save Modal */}
+      {showNonceSaved && savedNonce != null && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-[#1a1a2e] rounded-2xl border border-yellow-700 w-full max-w-md p-6 space-y-4">
+            <div className="flex items-center gap-2 text-yellow-400">
+              <span className="text-2xl">⚠️</span>
+              <h3 className="text-lg font-bold">Save Your Bid Nonce!</h3>
+            </div>
+            <p className="text-sm text-gray-300">
+              You MUST save this nonce to reveal your bid during the reveal phase. It cannot be recovered if lost.
+            </p>
+            <div className="bg-black/40 rounded-xl p-3 flex items-center justify-between gap-2 border border-yellow-800/40">
+              <code className="text-yellow-300 font-mono text-sm break-all">{savedNonce.toString(16)}</code>
+              <button
+                onClick={() => navigator.clipboard.writeText(savedNonce.toString(16))}
+                className="flex-shrink-0 bg-yellow-600 hover:bg-yellow-700 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition-colors"
+              >
+                Copy
+              </button>
+            </div>
+            <button
+              onClick={() => setShowNonceSaved(false)}
+              className="w-full py-3 rounded-xl bg-yellow-600 hover:bg-yellow-700 text-white font-medium transition-colors"
+            >
+              I've Saved My Nonce ✓
+            </button>
+          </div>
+        </div>
+      )}
       <div className="flex items-center gap-3">
         <Gavel className="w-6 h-6 text-yellow-400" />
         <h1 className="text-2xl font-bold text-white">Sealed Auction</h1>
@@ -154,7 +183,6 @@ export default function SealedAuction() {
             {bidTxHash && (
               <div className="text-green-400 text-xs bg-green-900/20 rounded-lg p-2">
                 ✅ Bid committed: {bidTxHash.slice(0, 20)}...
-                {savedNonce != null && <div>Nonce: {savedNonce.toString(16)} — SAVE THIS!</div>}
               </div>
             )}
             <button
